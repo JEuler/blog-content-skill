@@ -168,6 +168,20 @@ A [style matching existing images] depicting [topic visual metaphor].
 
 **Save the generated image** to the project's blog image directory, matching the path specified in frontmatter.
 
+### Image Optimization (Required)
+
+Gemini generates large images (2-3MB+) that are too heavy for web. Always optimize after generation:
+
+1. **Check actual file type:** Gemini may output JPEG with a `.png` extension. Run `file <image>` to verify.
+2. **Resize:** Scale down to 1600x900 (sufficient for blog heroes, matches 16:9).
+3. **Compress:**
+   - For PNG: `magick <input> -resize 1600x900 <resized>.png && pngquant --quality=65-80 --speed 1 --strip --force --output <final>.png <resized>.png && optipng -o5 -quiet <final>.png`
+   - For JPEG: `magick <input> -resize 1600x900 -quality 80 -strip <final>.jpg`
+4. **Target size:** Under 500KB (check existing blog images with `ls -lhS` for reference).
+5. **Verify format matches extension:** If frontmatter says `.png`, the file must be actual PNG, not a renamed JPEG.
+
+Tools required: `imagemagick`, `pngquant`, `optipng` (install via `brew install imagemagick pngquant optipng` if missing).
+
 ## Phase 6: Verify
 
 1. Run the project's build command (e.g., `npm run build`) to confirm all MDX files parse correctly
@@ -184,3 +198,5 @@ A [style matching existing images] depicting [topic visual metaphor].
 - **Inventing frontmatter fields:** Only use fields that existing posts use
 - **Wrong file naming:** Match the exact `{slug}.{locale}.mdx` (or whatever) pattern from existing files
 - **Using em dashes:** Use colons or commas instead
+- **Skipping image optimization:** Gemini outputs 2-3MB images; always resize and compress to under 500KB
+- **Wrong file format:** Gemini may save JPEG as .png; always verify with `file` command and convert if needed
