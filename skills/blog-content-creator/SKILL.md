@@ -89,6 +89,8 @@ For each proposed topic, provide:
 
 **STOP and ask the user** which topic to proceed with (or let them modify).
 
+Also ask for the **article date** (default: today's date). The user may want a specific publish date.
+
 ## Phase 3: Write Default-Locale Article
 
 **Match the project's established patterns exactly.** Use the frontmatter schema, content structure, tone, and conventions discovered in Phase 0.
@@ -100,7 +102,7 @@ Replicate the exact fields from existing posts. Common pattern:
 ```yaml
 ---
 title: "Article Title Here"
-date: "YYYY-MM-DD"        # Use today's date
+date: "YYYY-MM-DD"        # Use the date confirmed with the user
 excerpt: "150-160 char description"
 author: "[match existing author convention]"
 related: ["slug-1", "slug-2", "slug-3"]
